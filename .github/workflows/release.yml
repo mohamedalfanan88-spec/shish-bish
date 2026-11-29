@@ -1,0 +1,19 @@
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fL -o Shish-Bish-28.apk "https://drive.usercontent.google.com/download?id=1oBAYRpAqJ8KkbCLFtg28dHPa8V--Ctc7&export=download&confirm=t"
+          ls -l Shish-Bish-28.apk
+          echo "c20106e19fe2771c328715407ba362e78af2483f1f120f13c078fd0fb48d413e  Shish-Bish-28.apk" | sha256sum -c
+          gh release create v28 Shish-Bish-28.apk --repo "${{ github.repository }}" --title "Shish Bish 28" --notes "Shish Bish Android build 28"
